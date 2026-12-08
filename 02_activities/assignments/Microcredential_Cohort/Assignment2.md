@@ -59,6 +59,37 @@ The store wants to keep customer addresses. Propose two architectures for the CU
 ```
 Your answer...
 ```
+-- type 1 -- override (slow changing dimension)
+
+The CUSTOMER_ADDRESS table contains the following attributes:
+
+customer_id (PK, FK)
+,street_address
+,city
+,province
+,postal_code
+,country
+
+reason: When a customer changes the address, the existing record is updated and previous customer address information is lost;
+
+-- type 2 -- retain changes (slow changing dimension) 
+
+The CUSTOMER_ADDRESS table contains the following attributes:
+,address_id (PK)
+,customer_id (FK)
+,street_address
+,city
+,province
+,postal_code
+,country
+,effective_start_date
+,effective_end_date
+,is_current
+
+reason: When a customer changes the address, the previous record is marked as inactive by updating its effective end date and current status. A new record is then inserted with a new address ID, effective start date, and current status. Thus the changes are retained and previous customer address information preserved;
+
+
+
 
 ***
 
@@ -173,3 +204,34 @@ ADD current_quantity INT;
 Then, using `UPDATE`, change the current_quantity equal to the **last** `quantity` value from the vendor_inventory details. 
 
 **HINT**: This one is pretty hard. First, determine how to get the "last" quantity per product. Second, coalesce null values to 0 (if you don't have null values, figure out how to rearrange your query so you do.) Third, `SET current_quantity = (...your select statement...)`, remembering that WHERE can only accommodate one column. Finally, make sure you have a WHERE statement to update the right row, you'll need to use `product_units.product_id` to refer to the correct row within the product_units table. When you have all of these components, you can run the update statement.
+
+
+
+## Section 4:
+
+What are some of the ethical issues important to this story?
+
+First of all, AI training models rely largely on human who collect, label, clean and organize preliminary data sets. However, people who contributed to these AI training modles have received little recognition while AI researchers and technology companyies developing AI modles have received majority of the recognition. One good example from the article is that Dr. Fei-Fei Li's database ImageNet was created by hundreds of thousands of people manually identifying what the pictures were and those people were students from Princeton being paid $10 an hour, or online workers from Amazon Mechanical Turk at a fraction of the cost. Another example is"Miller mentions that his wife helped WordNet, his most famous work. She’s not mentioned in the obituary Princeton wrote about him". this should bring it to our attention of fair recognition to people who have made significant contribution to the development of AI and yet whose names are barely mentioned alongside AI researchers and big technology companies.
+
+
+Secondly, Human biases could be factored into the dataset used to train AI models. These biases could potentially be amplified due to machine learning being conducted on large scale. This might raise concern over AI safety issues which might require AI developers to implement stronge data bias reduction mechanism and workers to be aware of human bias in data collection collectively.
+
+Thirdly, as large language models become widely adopted, bias, harmful information could be spread rapidly and profundly into every corner of our society due to the large language proliferation. As a result, social inequality and violence might potentially increase at unprecedented scale and speed.
+
+In addition, as AI technologies are rapidly changing our everyday lives, objective classfication become increasingly an important toipic when it comes to how people should be classified. the website "ImageNet Roulette" incorrectly one man as an"orphan", anotehr as a "nonsmoker" and the thrid one as a "swot, grind, nerd, wonk, dweeb". What's more important is that some characteristics, personality or intelligence are difficuly to be categorized by physical appearance and many simple classification tasks human can esaliy master, are hard for AI to perform. 
+
+Finally, the article demonstrates that AI are not inherently neutral becasue its development involves large scale of human interaction. Therefore, ethics and fair recognition should always be incoporated into the entire AI development processes, ensuring data collection, large language model training and AI deployment are beneficial to our society.  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
